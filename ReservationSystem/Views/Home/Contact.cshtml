@@ -1,0 +1,63 @@
+﻿@model ReservationSystem.Models.SupportRequest
+
+@{
+    ViewData["Title"] = "Contact Support";
+}
+
+<div class="container my-5" style="max-width: 700px;">
+    <div class="card shadow border-0 p-4">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary"><i class="bi bi-envelope-paper"></i> Contact & Support</h2>
+            <p class="text-muted">Have a question or facing an issue with your ticket? Drop us a message.</p>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <form asp-action="Contact" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FullName" class="form-label fw-semibold"></label>
+                    <input asp-for="FullName" class="form-control" placeholder="John Doe" />
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" placeholder="john.doe@example.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Subject" class="form-label fw-semibold"></label>
+                <input asp-for="Subject" class="form-control" placeholder="e.g., Ticket not received / Dynamic overbooking error" />
+                <span asp-validation-for="Subject" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Message" class="form-label fw-semibold"></label>
+                <textarea asp-for="Message" class="form-control" rows="5" placeholder="Please describe your issue in detail..."></textarea>
+                <span asp-validation-for="Message" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-send"></i> Send Support Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

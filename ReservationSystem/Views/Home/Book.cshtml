@@ -1,0 +1,55 @@
+﻿@model ReservationSystem.Models.Reservation
+
+@{
+    ViewData["Title"] = "Complete Your Booking";
+}
+
+<div class="container my-5" style="max-width: 600px;">
+    <div class="card shadow border-0 p-4">
+        <h2 class="text-center mb-4 fw-bold text-dark">Reservation Form</h2>
+        <div class="alert alert-info border-0">
+            <h5 class="alert-heading fw-bold">@Model.Event?.Title</h5>
+            <p class="mb-0 text-muted">Date: @Model.Event?.EventDate.ToString("dd.MM.yyyy HH:mm")</p>
+            <p class="mb-0 text-muted">Available seats: <strong class="text-dark">@Model.Event?.AvailableSeats</strong></p>
+        </div>
+
+        <form asp-action="Book" method="post">
+            <input type="hidden" asp-for="EventId" />
+
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label fw-semibold"></label>
+                <input asp-for="FirstName" class="form-control" placeholder="e.g. John" />
+                <span asp-validation-for="FirstName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label fw-semibold"></label>
+                <input asp-for="LastName" class="form-control" placeholder="e.g. Doe" />
+                <span asp-validation-for="LastName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold"></label>
+                <input asp-for="Email" class="form-control" placeholder="example@domain.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="SeatsReserved" class="form-label fw-semibold"></label>
+                <input asp-for="SeatsReserved" type="number" class="form-control" value="1" min="1" max="10" />
+                <span asp-validation-for="SeatsReserved" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg shadow-sm">Confirm Booking</button>
+                <a asp-action="Index" class="btn btn-light">Back to Events</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

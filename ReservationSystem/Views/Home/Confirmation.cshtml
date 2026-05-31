@@ -1,0 +1,58 @@
+﻿@model ReservationSystem.Models.Reservation
+
+@{
+    ViewData["Title"] = "Booking Confirmed";
+}
+
+<div class="container my-5" style="max-width: 650px;">
+    <div class="mb-3 text-end d-print-none">
+        <a asp-action="Index" class="btn btn-outline-secondary me-2">Home</a>
+        <button onclick="window.print()" class="btn btn-primary shadow-sm">
+            <i class="bi bi-printer"></i> Print Ticket (Save as PDF)
+        </button>
+    </div>
+
+    <div class="card shadow-lg border-primary border-2" style="border-style: dashed !important; border-radius: 15px;">
+        <div class="card-body p-5">
+            <div class="text-center border-bottom pb-4 mb-4">
+                <h1 class="text-success fw-bold m-0"><i class="bi bi-check-circle-fill"></i> RESERVATION CONFIRMED</h1>
+                <p class="text-muted mt-2 mb-0">Thank you for using our digital ticketing system</p>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6">
+                    <small class="text-muted text-uppercase d-block">Ticket Code</small>
+                    <strong class="fs-4 text-primary">#@Model.ReservationTicketNumber</strong>
+                </div>
+                <div class="col-6 text-end">
+                    <small class="text-muted text-uppercase d-block">Booking Date</small>
+                    <strong>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</strong>
+                </div>
+
+                <div class="col-12 bg-light p-3 rounded my-4">
+                    <small class="text-muted text-uppercase d-block">Event</small>
+                    <h4 class="fw-bold text-dark m-0">@Model.Event?.Title</h4>
+                    <small class="text-secondary">Schedule: @Model.Event?.EventDate.ToString("dd.MM.yyyy HH:mm")</small>
+                </div>
+
+                <div class="col-6">
+                    <small class="text-muted text-uppercase d-block">Attendee</small>
+                    <span class="fs-5 fw-semibold text-dark">@Model.FirstName @Model.LastName</span>
+                </div>
+                <div class="col-6 text-end">
+                    <small class="text-muted text-uppercase d-block">Seats Reserved</small>
+                    <span class="fs-5 fw-bold text-dark">@Model.SeatsReserved pcs.</span>
+                </div>
+
+                <div class="col-12">
+                    <small class="text-muted text-uppercase d-block">Contact Info</small>
+                    <span class="text-dark">@Model.Email</span>
+                </div>
+            </div>
+
+            <div class="text-center border-top pt-4 mt-4">
+                <p class="small text-muted mb-0">Please present this ticket code upon arrival. See you there!</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">Privacy Policy</h1>
+        <p class="lead">How we protect your data in the Reservation System</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 p-4 mb-4">
+                <h3 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary"></i> General Information</h3>
+                <p>This Privacy Policy describes how your personal information is collected, used, and shared when you use our Event Reservation System. This project was created for portfolio purposes to demonstrate ASP.NET Core and Entity Framework Core capabilities.</p>
+            </div>
+
+            <div class="accordion shadow-sm" id="privacyAccordion">
+                <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            1. Data We Collect
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            We collect basic information provided during the booking process, including:
+                            <ul>
+                                <li><strong>Full Name:</strong> To identify the ticket holder.</li>
+                                <li><strong>Email Address:</strong> To send booking confirmations.</li>
+                                <li><strong>Reservation Details:</strong> Event ID and number of seats.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            2. How We Use Your Data
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            The data is used strictly for the functionality of the reservation system:
+                            <ul>
+                                <li>Processing and validating your booking.</li>
+                                <li>Managing event capacity and preventing overbooking.</li>
+                                <li>Generating digital tickets for user download.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            3. Data Storage & Security
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            All data is stored in a local <strong>SQLite</strong> database. We implement standard security practices provided by the ASP.NET Core framework, including Anti-Forgery tokens and encrypted connections (HTTPS). As this is a demo application, data is not shared with any third parties.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="text-muted small">Last updated: May 2026</p>
+                <a asp-action="Index" class="btn btn-outline-primary px-4">Back to Reservation System</a>
+            </div>
+        </div>
+    </div>
+</div>
